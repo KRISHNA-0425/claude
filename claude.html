@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRAKA Advisory — Digital Risk Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --orange: #FF5C00;
+    --orange-light: #FF7A2E;
+    --orange-dim: rgba(255,92,0,0.12);
+    --white: #FFFFFF;
+    --gray: #B0B0B0;
+    --gray-dark: #1A1A1A;
+    --gray-mid: #2A2A2A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px; height: 72px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 36px; height: 36px; background: var(--orange);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 70% 100%, 0 100%);
+  }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--white); }
+  .nav-logo-text span { color: var(--orange); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { color: var(--gray); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover, .nav-links a.active { color: var(--orange); }
+  .nav-cta { background: var(--orange); color: var(--white) !important; padding: 10px 24px; font-size: 12px !important; letter-spacing: 2px !important; clip-path: polygon(0 0,100% 0,100% 75%,95% 100%,0 100%); }
+  .nav-cta:hover { background: var(--orange-light) !important; color: var(--white) !important; }
+
+  /* PAGE HERO */
+  .page-hero {
+    min-height: 70vh;
+    padding: 72px 60px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    background: var(--gray-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 100% 50%, rgba(255,92,0,0.07) 0%, transparent 70%);
+  }
+  .page-hero-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .page-hero-left { position: relative; z-index: 2; padding: 100px 0; }
+  .breadcrumb {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--gray); letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .breadcrumb a { color: var(--orange); text-decoration: none; }
+  .breadcrumb span { color: rgba(255,255,255,0.2); }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--orange); letter-spacing: 3px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--orange); }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(60px, 6vw, 96px);
+    line-height: 0.92; letter-spacing: 2px;
+    margin-bottom: 28px;
+  }
+  h1 .accent { color: var(--orange); }
+  .hero-sub { font-size: 17px; line-height: 1.7; color: var(--gray); max-width: 500px; margin-bottom: 40px; }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--orange); color: var(--white); text-decoration: none;
+    font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 32px;
+    clip-path: polygon(0 0,100% 0,100% 75%,96% 100%,0 100%);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--white); text-decoration: none;
+    font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+  .hero-actions { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+
+  /* HERO RIGHT - Metrics Panel */
+  .page-hero-right { position: relative; z-index: 2; padding: 100px 0; display: flex; justify-content: flex-end; }
+  .metrics-panel {
+    background: var(--black);
+    border: 1px solid rgba(255,92,0,0.2);
+    width: 360px;
+    padding: 0;
+    overflow: hidden;
+  }
+  .metrics-header {
+    background: var(--orange);
+    padding: 16px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: var(--black);
+  }
+  .metric-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .metric-row:last-child { border-bottom: none; }
+  .metric-label { font-size: 13px; color: var(--gray); }
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; color: var(--orange); letter-spacing: 1px;
+  }
+  .metric-bar {
+    padding: 0 24px 20px;
+  }
+  .bar-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gray); letter-spacing: 2px; margin-bottom: 8px; text-transform: uppercase; }
+  .bar-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--orange); border-radius: 2px; }
+
+  /* SECTION */
+  section { padding: 100px 60px; }
+  h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(40px, 5vw, 66px); letter-spacing: 2px; line-height: 1; margin-bottom: 16px; }
+  h2 .accent { color: var(--orange); }
+  .section-sub { font-size: 15px; color: var(--gray); line-height: 1.7; max-width: 560px; margin-bottom: 56px; }
+  .divider { height: 1px; background: linear-gradient(90deg, var(--orange) 0%, rgba(255,92,0,0.1) 40%, transparent 100%); margin-bottom: 72px; }
+
+  /* OVERVIEW */
+  .overview { background: var(--black); }
+  .overview-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .overview-text p { font-size: 15px; color: var(--gray); line-height: 1.8; margin-bottom: 20px; }
+  .overview-text p strong { color: var(--white); font-weight: 500; }
+  .overview-points { margin-top: 40px; }
+  .overview-point {
+    display: flex; gap: 20px; padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .overview-point:last-child { border-bottom: none; }
+  .point-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; color: var(--orange); min-width: 36px; letter-spacing: 1px;
+  }
+  .point-body h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .point-body p { font-size: 13px; color: var(--gray); line-height: 1.6; }
+  .overview-visual {
+    position: relative;
+  }
+  .risk-matrix {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    margin-bottom: 24px;
+  }
+  .risk-matrix-label {
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    color: var(--gray); letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 12px; text-align: center;
+  }
+  .rm-cell {
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace; font-size: 8px;
+    color: rgba(0,0,0,0.5); text-transform: uppercase; letter-spacing: 1px;
+    cursor: default;
+  }
+  .rm-cell.l1 { background: rgba(255,92,0,0.08); }
+  .rm-cell.l2 { background: rgba(255,92,0,0.2); }
+  .rm-cell.l3 { background: rgba(255,92,0,0.4); }
+  .rm-cell.l4 { background: rgba(255,92,0,0.65); }
+  .rm-cell.l5 { background: rgba(255,92,0,0.9); color: rgba(0,0,0,0.7); }
+  .matrix-wrap { background: var(--gray-dark); padding: 32px; }
+  .matrix-axes {
+    display: flex; justify-content: space-between;
+    font-family: 'DM Mono', monospace; font-size: 9px; color: var(--gray);
+    letter-spacing: 1px; text-transform: uppercase; margin-top: 8px;
+  }
+
+  /* OFFERINGS */
+  .offerings { background: var(--gray-dark); }
+  .offerings-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .offering-card {
+    background: var(--black); padding: 44px 36px;
+    position: relative; overflow: hidden;
+    border-top: 3px solid transparent;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .offering-card:hover { border-color: var(--orange); background: rgba(255,92,0,0.03); }
+  .offering-card.featured { border-color: var(--orange); background: rgba(255,92,0,0.04); }
+  .offering-badge {
+    display: inline-block; padding: 4px 12px;
+    background: var(--orange); color: var(--black);
+    font-family: 'DM Mono', monospace; font-size: 9px;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .offering-badge.outline {
+    background: transparent; border: 1px solid rgba(255,92,0,0.4);
+    color: var(--orange);
+  }
+  .offering-icon { font-size: 32px; margin-bottom: 20px; }
+  .offering-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px; letter-spacing: 2px; margin-bottom: 12px;
+  }
+  .offering-desc { font-size: 13px; color: var(--gray); line-height: 1.7; margin-bottom: 24px; }
+  .offering-features { list-style: none; margin-bottom: 28px; }
+  .offering-features li {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: var(--gray);
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .offering-features li::before { content: '→'; color: var(--orange); font-size: 11px; margin-top: 2px; }
+  .offering-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--orange); text-decoration: none; letter-spacing: 2px;
+    text-transform: uppercase; transition: gap 0.2s;
+  }
+  .offering-link:hover { gap: 10px; }
+
+  /* FRAMEWORK ALIGNMENT */
+  .framework-section { background: var(--black); }
+  .fw-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .fw-panel {
+    background: var(--gray-dark); padding: 52px 48px;
+  }
+  .fw-panel.dark { background: var(--orange); }
+  .fw-panel h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px; letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .fw-panel.dark h3 { color: var(--black); }
+  .fw-panel p { font-size: 14px; color: var(--gray); line-height: 1.7; margin-bottom: 32px; }
+  .fw-panel.dark p { color: rgba(0,0,0,0.65); }
+  .fw-list { list-style: none; }
+  .fw-list li {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+  }
+  .fw-panel.dark .fw-list li { border-color: rgba(0,0,0,0.1); color: rgba(0,0,0,0.75); }
+  .fw-list li:last-child { border-bottom: none; }
+  .fw-badge-tag {
+    padding: 3px 10px;
+    background: var(--orange-dim);
+    color: var(--orange); border-radius: 0;
+    font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 1px;
+  }
+  .fw-panel.dark .fw-badge-tag { background: rgba(0,0,0,0.15); color: rgba(0,0,0,0.6); }
+
+  /* OUTCOMES */
+  .outcomes { background: var(--gray-dark); }
+  .outcomes-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+  }
+  .outcome-box {
+    background: var(--black); padding: 40px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+    text-align: center;
+  }
+  .outcome-box:hover { border-color: var(--orange); }
+  .outcome-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px; color: var(--orange); letter-spacing: 2px; line-height: 1;
+    margin-bottom: 12px;
+  }
+  .outcome-label { font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+  .outcome-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+  /* PROCESS */
+  .process { background: var(--black); }
+  .process-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+  .process-steps::before {
+    content: '';
+    position: absolute; top: 36px; left: 10%; right: 10%;
+    height: 1px; background: linear-gradient(90deg, var(--orange), rgba(255,92,0,0.2));
+    z-index: 0;
+  }
+  .process-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+  .step-num {
+    width: 72px; height: 72px;
+    background: var(--black); border: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange);
+    margin: 0 auto 24px; letter-spacing: 2px;
+  }
+  .step-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; margin-bottom: 10px; }
+  .step-desc { font-size: 12px; color: var(--gray); line-height: 1.6; }
+
+  /* CTA CONSULT */
+  .consult-cta {
+    background: var(--orange);
+    padding: 100px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .consult-cta::before {
+    content: 'ADVISORY';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px; color: rgba(0,0,0,0.06);
+    position: absolute; right: -10px; bottom: -20px;
+    letter-spacing: 8px; line-height: 1; pointer-events: none;
+  }
+  .consult-left {}
+  .consult-left h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px; color: var(--black); letter-spacing: 2px; margin-bottom: 16px;
+  }
+  .consult-left p { font-size: 15px; color: rgba(0,0,0,0.65); line-height: 1.7; }
+  .consult-form { background: var(--black); padding: 44px; }
+  .form-field { margin-bottom: 20px; }
+  .form-field label {
+    display: block; font-family: 'DM Mono', monospace;
+    font-size: 9px; color: var(--gray); letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .form-field input, .form-field select, .form-field textarea {
+    width: 100%; padding: 12px 16px;
+    background: var(--gray-dark); border: 1px solid rgba(255,255,255,0.06);
+    color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none; resize: none;
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    border-color: var(--orange);
+  }
+  .form-field textarea { height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .btn-submit {
+    width: 100%; padding: 16px;
+    background: var(--orange); color: var(--white);
+    border: none; cursor: pointer;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px; letter-spacing: 3px;
+    clip-path: polygon(0 0,100% 0,100% 80%,98% 100%,0 100%);
+    transition: background 0.2s;
+  }
+  .btn-submit:hover { background: var(--orange-light); }
+
+  /* CLIENT LOGOS PLACEHOLDER */
+  .clients { background: var(--gray-dark); padding: 60px; }
+  .clients-inner {
+    border: 1px solid rgba(255,255,255,0.06); padding: 52px 60px;
+  }
+  .clients-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    color: var(--gray); letter-spacing: 3px; text-transform: uppercase;
+    text-align: center; margin-bottom: 40px;
+  }
+  .client-logos { display: flex; justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 32px; }
+  .client-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; color: rgba(255,255,255,0.15);
+    letter-spacing: 3px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .client-logo:hover { color: rgba(255,255,255,0.4); }
+
+  /* FOOTER */
+  footer { background: var(--black); border-top: 1px solid rgba(255,255,255,0.06); padding: 80px 60px 40px; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand p { font-size: 13px; color: var(--gray); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; margin-bottom: 20px; }
+  .footer-col a { display: block; font-size: 13px; color: var(--gray); text-decoration: none; margin-bottom: 10px; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 32px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--gray); letter-spacing: 1px; }
+  .footer-socials { display: flex; gap: 16px; }
+  .social-link { width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; font-size: 12px; transition: border-color 0.2s, color 0.2s; }
+  .social-link:hover { border-color: var(--orange); color: var(--orange); }
+
+  @media (max-width: 1100px) {
+    nav { padding: 0 24px; }
+    section, .consult-cta, .clients, footer { padding: 60px 24px; }
+    .page-hero { padding: 72px 24px 0; grid-template-columns: 1fr; }
+    .page-hero-right { display: none; }
+    .overview-layout, .fw-layout, .consult-cta { grid-template-columns: 1fr; gap: 40px; }
+    .offerings-grid { grid-template-columns: 1fr; }
+    .outcomes-grid { grid-template-columns: repeat(2, 1fr); }
+    .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="draka-homepage.html" class="nav-logo">
+    <div class="nav-logo-mark"></div>
+    <span class="nav-logo-text">DR<span>A</span>KA</span>
+  </a>
+  <div class="nav-links">
+    <a href="draka-advisory.html" class="active">Advisory</a>
+    <a href="draka-academy.html">Academy</a>
+    <a href="#">Innovation</a>
+    <a href="#">Insights</a>
+    <a href="#consult" class="nav-cta">Book Consultation</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="page-hero-grid"></div>
+  <div class="page-hero-left">
+    <div class="breadcrumb"><a href="draka-homepage.html">Home</a> <span>/</span> Advisory</div>
+    <div class="section-tag">Advisory & Consulting</div>
+    <h1>DIGITAL RISK <span class="accent">ADVISORY</span></h1>
+    <p class="hero-sub">
+      Strategic, technical, and regulatory advisory for organisations navigating the complex digital risk environment. We bring <strong>depth of expertise</strong> and <strong>practical experience</strong> across frameworks, regulation, and emerging threat landscapes.
+    </p>
+    <div class="hero-actions">
+      <a href="#consult" class="btn-primary">Book a Consultation →</a>
+      <a href="#offerings" class="btn-ghost">View Services →</a>
+    </div>
+  </div>
+  <div class="page-hero-right">
+    <div class="metrics-panel">
+      <div class="metrics-header">ADVISORY AT A GLANCE</div>
+      <div class="metric-row">
+        <span class="metric-label">Organisations Served</span>
+        <span class="metric-val">40+</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Frameworks Covered</span>
+        <span class="metric-val">12+</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-label">Avg. Compliance Uplift</span>
+        <span class="metric-val">67%</span>
+      </div>
+      <div class="metric-bar">
+        <div class="bar-label">Client Satisfaction</div>
+        <div class="bar-track"><div class="bar-fill" style="width:94%"></div></div>
+      </div>
+      <div class="metric-bar">
+        <div class="bar-label">On-time Delivery</div>
+        <div class="bar-track"><div class="bar-fill" style="width:98%"></div></div>
+      </div>
+      <div class="metric-bar" style="padding-bottom:28px">
+        <div class="bar-label">Engagement Re-rate</div>
+        <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="section-tag">Who We Are</div>
+  <h2>ADVISORY BUILT ON <span class="accent">PRACTICE</span></h2>
+  <p class="section-sub">Our consultants are seasoned risk and cybersecurity practitioners — not generalists. Every engagement is grounded in real-world operational experience.</p>
+  <div class="divider"></div>
+  <div class="overview-layout">
+    <div class="overview-text">
+      <p>DRAKA Advisory exists to help organisations <strong>understand, quantify, and act on digital risk</strong>. We work with boards, executives, and risk teams to build resilient postures that satisfy both operational needs and regulatory demands.</p>
+      <p>Our approach is <strong>framework-first</strong> — anchoring every engagement to internationally recognised standards while tailoring outputs to your organisation's specific risk appetite, sector, and maturity level.</p>
+      <p>From rapid risk assessments to multi-year transformation programs, we bring structured thinking and decisive action to the most complex digital risk challenges.</p>
+      <div class="overview-points">
+        <div class="overview-point">
+          <div class="point-num">01</div>
+          <div class="point-body">
+            <h4>Framework-Anchored Methodology</h4>
+            <p>Every engagement aligns to NIST, ISO, DORA, or relevant sector frameworks — ensuring outputs are defensible and internationally recognised.</p>
+          </div>
+        </div>
+        <div class="overview-point">
+          <div class="point-num">02</div>
+          <div class="point-body">
+            <h4>Board-Ready Deliverables</h4>
+            <p>We translate technical risk language into clear, actionable executive reporting that supports informed decision-making at the highest level.</p>
+          </div>
+        </div>
+        <div class="overview-point">
+          <div class="point-num">03</div>
+          <div class="point-body">
+            <h4>Sector Specialisation</h4>
+            <p>Deep expertise in financial services, healthcare, critical infrastructure, and technology — understanding the regulatory nuance that matters in your sector.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overview-visual">
+      <div class="matrix-wrap">
+        <div class="risk-matrix-label">Risk Heat Map — Illustrative</div>
+        <div class="risk-matrix">
+          <div class="rm-cell l1"></div><div class="rm-cell l1"></div><div class="rm-cell l2"></div><div class="rm-cell l3"></div><div class="rm-cell l4"></div>
+          <div class="rm-cell l1"></div><div class="rm-cell l2"></div><div class="rm-cell l2"></div><div class="rm-cell l3"></div><div class="rm-cell l5"></div>
+          <div class="rm-cell l1"></div><div class="rm-cell l1"></div><div class="rm-cell l3"></div><div class="rm-cell l4"></div><div class="rm-cell l5"></div>
+          <div class="rm-cell l1"></div><div class="rm-cell l2"></div><div class="rm-cell l3"></div><div class="rm-cell l4"></div><div class="rm-cell l5"></div>
+          <div class="rm-cell l2"></div><div class="rm-cell l3"></div><div class="rm-cell l4"></div><div class="rm-cell l5"></div><div class="rm-cell l5"></div>
+        </div>
+        <div class="matrix-axes">
+          <span>Low Impact →</span>
+          <span>← High Impact</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY OFFERINGS -->
+<section class="offerings" id="offerings">
+  <div class="section-tag">Key Offerings</div>
+  <h2>ADVISORY <span class="accent">SERVICES</span></h2>
+  <p class="section-sub">Six specialised advisory tracks — each designed to address distinct dimensions of digital risk in today's regulatory and threat environment.</p>
+  <div class="divider"></div>
+  <div class="offerings-grid">
+    <div class="offering-card featured">
+      <div class="offering-badge">Flagship</div>
+      <div class="offering-title">Digital Risk Audit</div>
+      <p class="offering-desc">A comprehensive end-to-end review of your digital risk posture — identifying gaps, quantifying exposure, and delivering a prioritised remediation roadmap.</p>
+      <ul class="offering-features">
+        <li>Enterprise risk posture assessment</li>
+        <li>Control effectiveness evaluation</li>
+        <li>Gap analysis against selected frameworks</li>
+        <li>Risk register development</li>
+        <li>Board-ready executive report</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+    <div class="offering-card">
+      <div class="offering-badge outline">Resilience</div>
+      <div class="offering-title">Cyber Resilience Programme</div>
+      <p class="offering-desc">Design and implement an operational cyber resilience capability — from incident response planning to business continuity and crisis communications.</p>
+      <ul class="offering-features">
+        <li>Resilience maturity assessment</li>
+        <li>Incident response playbook design</li>
+        <li>BCP / DRP alignment</li>
+        <li>Tabletop exercise facilitation</li>
+        <li>Recovery time objective mapping</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+    <div class="offering-card">
+      <div class="offering-badge outline">Emerging Risk</div>
+      <div class="offering-title">AI Risk Governance</div>
+      <p class="offering-desc">Navigate the regulatory and ethical complexities of AI deployment. We build governance frameworks aligned to the EU AI Act, NIST AI RMF, and sector guidance.</p>
+      <ul class="offering-features">
+        <li>AI risk classification and inventory</li>
+        <li>Governance framework design</li>
+        <li>EU AI Act compliance mapping</li>
+        <li>Model risk management</li>
+        <li>Ethics and bias assessment</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+    <div class="offering-card">
+      <div class="offering-badge outline">Regulatory</div>
+      <div class="offering-title">Regulatory Compliance Advisory</div>
+      <p class="offering-desc">Expert guidance on DORA, NIS2, GDPR, and evolving sector mandates — translating regulatory complexity into clear, actionable compliance programmes.</p>
+      <ul class="offering-features">
+        <li>Regulatory gap assessment</li>
+        <li>DORA / NIS2 readiness review</li>
+        <li>Compliance programme design</li>
+        <li>Regulator engagement support</li>
+        <li>Ongoing compliance monitoring</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+    <div class="offering-card">
+      <div class="offering-badge outline">Governance</div>
+      <div class="offering-title">Third-Party Risk Management</div>
+      <p class="offering-desc">Identify and manage risk across your supply chain and third-party ecosystem — building due diligence processes and contractual risk controls that protect your organisation.</p>
+      <ul class="offering-features">
+        <li>Vendor risk assessment framework</li>
+        <li>Critical supplier identification</li>
+        <li>Due diligence process design</li>
+        <li>Contract risk clause review</li>
+        <li>Ongoing monitoring programme</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+    <div class="offering-card">
+      <div class="offering-badge outline">Leadership</div>
+      <div class="offering-title">Board & Executive Risk Advisory</div>
+      <p class="offering-desc">Dedicated advisory for boards and C-suite leaders — helping senior executives understand, own, and communicate digital risk with confidence and clarity.</p>
+      <ul class="offering-features">
+        <li>Board risk education sessions</li>
+        <li>Executive risk briefings</li>
+        <li>Risk appetite statement design</li>
+        <li>Risk culture assessment</li>
+        <li>Governance structure review</li>
+      </ul>
+      <a href="#consult" class="offering-link">Enquire →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORK ALIGNMENT -->
+<section class="framework-section">
+  <div class="section-tag">Framework Alignment</div>
+  <h2>BUILT ON <span class="accent">STANDARDS</span></h2>
+  <p class="section-sub">Every advisory engagement is anchored to recognised frameworks — ensuring outputs are credible, auditable, and internationally aligned.</p>
+  <div class="divider"></div>
+  <div class="fw-layout">
+    <div class="fw-panel dark">
+      <h3>Risk & Cybersecurity Frameworks</h3>
+      <p>Our advisory methodology references the leading risk and cybersecurity frameworks to provide structured, repeatable, and defensible outputs.</p>
+      <ul class="fw-list">
+        <li>NIST Cybersecurity Framework 2.0 <span class="fw-badge-tag">Primary</span></li>
+        <li>ISO 27001:2022 — ISMS <span class="fw-badge-tag">Core</span></li>
+        <li>ISO 31000 — Risk Management <span class="fw-badge-tag">Core</span></li>
+        <li>MITRE ATT&CK Framework <span class="fw-badge-tag">Threat</span></li>
+        <li>FAIR Quantitative Risk Model <span class="fw-badge-tag">Quantification</span></li>
+        <li>COBIT 2019 — IT Governance <span class="fw-badge-tag">Governance</span></li>
+      </ul>
+    </div>
+    <div class="fw-panel">
+      <div class="section-tag">Regulatory Alignment</div>
+      <h3>Regulatory <span class="accent">Standards</span></h3>
+      <p>We maintain deep knowledge of current and emerging regulatory requirements across European and international jurisdictions.</p>
+      <ul class="fw-list">
+        <li>DORA — Digital Operational Resilience Act <span class="fw-badge-tag">EU</span></li>
+        <li>NIS2 Directive — Network Security <span class="fw-badge-tag">EU</span></li>
+        <li>EU AI Act <span class="fw-badge-tag">EU</span></li>
+        <li>GDPR — Data Protection <span class="fw-badge-tag">EU</span></li>
+        <li>PCI DSS 4.0 — Payment Security <span class="fw-badge-tag">Global</span></li>
+        <li>SOC 2 Type II — Service Assurance <span class="fw-badge-tag">US</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes">
+  <div class="section-tag">Measurable Outcomes</div>
+  <h2>WHAT CLIENTS <span class="accent">ACHIEVE</span></h2>
+  <p class="section-sub">Our engagements deliver quantifiable improvements — not reports that gather dust. Here's what clients consistently experience.</p>
+  <div class="divider"></div>
+  <div class="outcomes-grid">
+    <div class="outcome-box">
+      <div class="outcome-num">67%</div>
+      <div class="outcome-label">Average Compliance Uplift</div>
+      <p class="outcome-desc">Measured improvement in framework compliance score post-engagement</p>
+    </div>
+    <div class="outcome-box">
+      <div class="outcome-num">3×</div>
+      <div class="outcome-label">Faster Regulatory Response</div>
+      <p class="outcome-desc">Clients respond to regulatory change significantly faster after building resilient frameworks</p>
+    </div>
+    <div class="outcome-box">
+      <div class="outcome-num">89%</div>
+      <div class="outcome-label">Board Confidence Score</div>
+      <p class="outcome-desc">Reported increase in board-level understanding and ownership of digital risk</p>
+    </div>
+    <div class="outcome-box">
+      <div class="outcome-num">40+</div>
+      <div class="outcome-label">Successful Engagements</div>
+      <p class="outcome-desc">Across financial services, healthcare, critical infrastructure, and technology</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-tag">Our Approach</div>
+  <h2>HOW WE <span class="accent">WORK</span></h2>
+  <p class="section-sub">A structured five-phase engagement model that delivers clarity from the first conversation to ongoing support.</p>
+  <div class="divider"></div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-title">Discovery</div>
+      <p class="step-desc">Initial consultation to understand your organisation, sector, risk appetite, and specific challenge areas.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-title">Assessment</div>
+      <p class="step-desc">Structured evaluation of your current risk posture against selected frameworks and regulatory requirements.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-title">Analysis</div>
+      <p class="step-desc">In-depth analysis of gaps, exposures, control effectiveness, and regulatory alignment.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-title">Roadmap</div>
+      <p class="step-desc">Prioritised remediation roadmap with clear ownership, timelines, and measurable outcomes.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-title">Support</div>
+      <p class="step-desc">Ongoing advisory support to guide implementation, track progress, and adapt to emerging risks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT TRUST -->
+<div class="clients">
+  <div class="clients-inner">
+    <div class="clients-label">Trusted Across Industries</div>
+    <div class="client-logos">
+      <span class="client-logo">Financial Services</span>
+      <span class="client-logo">Healthcare</span>
+      <span class="client-logo">Insurance</span>
+      <span class="client-logo">Critical Infrastructure</span>
+      <span class="client-logo">Technology</span>
+      <span class="client-logo">Government</span>
+    </div>
+  </div>
+</div>
+
+<!-- CONSULTATION CTA -->
+<div class="consult-cta" id="consult">
+  <div class="consult-left">
+    <div class="section-tag" style="color: rgba(0,0,0,0.5)">Book Your Consultation</div>
+    <h2>LET'S TALK ABOUT YOUR RISK.</h2>
+    <p>Complete the form and one of our senior advisors will be in touch within one business day to discuss your needs and propose an appropriate engagement.</p>
+  </div>
+  <div class="consult-form">
+    <div class="form-row">
+      <div class="form-field">
+        <label>First Name</label>
+        <input type="text" placeholder="John">
+      </div>
+      <div class="form-field">
+        <label>Last Name</label>
+        <input type="text" placeholder="Smith">
+      </div>
+    </div>
+    <div class="form-field">
+      <label>Organisation</label>
+      <input type="text" placeholder="Your Company">
+    </div>
+    <div class="form-field">
+      <label>Email Address</label>
+      <input type="email" placeholder="john@company.com">
+    </div>
+    <div class="form-field">
+      <label>Area of Interest</label>
+      <select>
+        <option value="">Select a service...</option>
+        <option>Digital Risk Audit</option>
+        <option>Cyber Resilience Programme</option>
+        <option>AI Risk Governance</option>
+        <option>Regulatory Compliance</option>
+        <option>Third-Party Risk</option>
+        <option>Board Advisory</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>Message (Optional)</label>
+      <textarea placeholder="Brief description of your challenge or requirement..."></textarea>
+    </div>
+    <button class="btn-submit">REQUEST CONSULTATION →</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="draka-homepage.html" class="nav-logo" style="display:inline-flex; margin-bottom:20px; text-decoration:none;">
+        <div class="nav-logo-mark"></div>
+        <span class="nav-logo-text">DR<span>A</span>KA</span>
+      </a>
+      <p>Digital Risk Advisory and Knowledge Academy — empowering organisations and professionals to navigate the digital risk landscape.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Advisory</h4>
+      <a href="#">Risk Audits</a>
+      <a href="#">Cyber Resilience</a>
+      <a href="#">AI Risk Governance</a>
+      <a href="#">Regulatory Compliance</a>
+      <a href="#">Third-Party Risk</a>
+    </div>
+    <div class="footer-col">
+      <h4>Academy</h4>
+      <a href="draka-academy.html">All Programs</a>
+      <a href="draka-academy.html">Certifications</a>
+      <a href="draka-academy.html">Corporate Training</a>
+      <a href="draka-academy.html">Executive Education</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About DRAKA</a>
+      <a href="#">Insights</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 DRAKA — Digital Risk Academy & Advisory. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="social-link">in</a>
+      <a href="#" class="social-link">tw</a>
+      <a href="#" class="social-link">yt</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
